@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)http://localhost/spk_osis/index.php -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Keputusan Ketua OSIS | CPI Method</title>
+    <link rel="stylesheet" href="./index_files/bootstrap.min.css">
+    <link href="./index_files/css2" rel="stylesheet">
+    <link rel="stylesheet" href="./index_files/bootstrap-icons.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f3f4f7; color: #2d3436; }
+        .navbar { background-color: #ffffff !important; border-bottom: 1px solid #e0e0e0; }
+        .nav-link-custom { color: #636e72 !important; font-weight: 500; margin-right: 15px; }
+        .nav-link-custom:hover { color: #0984e3 !important; }
+        .hero-section { background: linear-gradient(135deg, #0984e3 0%, #00cec9 100%); color: white; padding: 40px 0; margin-bottom: 30px; border-radius: 0 0 20px 20px; }
+        .card-main { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .table thead { background-color: #f8f9fa; border-bottom: 2px solid #dee2e6; }
+        .table thead th { font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; color: #636e72; padding: 15px; }
+        .badge-rank { width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; }
+        .btn-action { padding: 5px 15px; border-radius: 8px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="http://localhost/spk_osis/index.php"><i class="bi bi-cpu"></i> SPK-CPI</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="http://localhost/spk_osis/index.php">Dashboard</a></li>
+                    
+                                            <li class="nav-item"><a class="nav-link nav-link-custom" href="http://localhost/spk_osis/kriteria_tambah.php">Kriteria</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-custom" href="http://localhost/spk_osis/kandidat_tambah.php">Data Kandidat</a></li>
+                    
+                    
+                    <li class="nav-item ms-lg-3">
+                        <span class="badge bg-primary-subtle text-primary border p-2 px-3">
+                            <i class="bi bi-person-circle"></i> Administrator OSIS (Admin)
+                        </span>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a href="http://localhost/spk_osis/logout.php" class="btn btn-danger btn-sm rounded-pill px-3">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1 class="fw-bold mb-2">Hasil Keputusan Pemilihan Ketua OSIS</h1>
+            <p class="opacity-75">Berdasarkan Metodologi Composite Performance Index (CPI)</p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        
+        <div class="card card-main p-4 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold m-0 text-dark">Peringkat Kelayakan Kandidat</h5>
+                                    <a href="http://localhost/spk_osis/admin_input.php" class="btn btn-primary rounded-pill px-4 shadow">
+                        <i class="bi bi-plus-circle me-1"></i> Input Penilaian Baru
+                    </a>
+                            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Rank</th>
+                            <th>Kandidat</th>
+                            <th class="text-center">Skor Akhir (CPI)</th>
+                            <th class="text-center">Keterangan</th>
+                                                            <th class="text-center">Aksi</th>
+                                                    </tr>
+                    </thead>
+                    <tbody>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-warning text-white">
+                                    1                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=13" class="text-decoration-none text-dark hover-primary">
+                                        Rani <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-13</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">83.35</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-success px-3">Rekomendasi Utama</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=13" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=13" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    2                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=6" class="text-decoration-none text-dark hover-primary">
+                                        Leti Nurdatilah <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-6</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">71.30</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=6" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=6" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    3                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=21" class="text-decoration-none text-dark hover-primary">
+                                        Alawiyah zam zami <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-21</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">66.75</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=21" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=21" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    4                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=17" class="text-decoration-none text-dark hover-primary">
+                                        M H. Sabiqul Akmal <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-17</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">66.60</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=17" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=17" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    5                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=20" class="text-decoration-none text-dark hover-primary">
+                                        Aisyah <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-20</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">64.65</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=20" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=20" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    6                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=8" class="text-decoration-none text-dark hover-primary">
+                                        Ade Hilmi <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-8</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">64.40</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=8" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=8" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    7                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=3" class="text-decoration-none text-dark hover-primary">
+                                        Citra Ayu <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-3</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">63.10</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=3" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=3" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    8                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=10" class="text-decoration-none text-dark hover-primary">
+                                        Steven william <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-10</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">59.30</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=10" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=10" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    9                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=7" class="text-decoration-none text-dark hover-primary">
+                                        Udin <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-7</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">57.75</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=7" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=7" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    10                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=14" class="text-decoration-none text-dark hover-primary">
+                                        Husen <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-14</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">56.65</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=14" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=14" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    11                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=12" class="text-decoration-none text-dark hover-primary">
+                                        Jaehyun <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-12</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">56.60</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=12" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=12" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    12                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=9" class="text-decoration-none text-dark hover-primary">
+                                        Yunida Apriyani <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-9</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">56.40</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=9" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=9" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    13                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=16" class="text-decoration-none text-dark hover-primary">
+                                        Nunung Ratnasari <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-16</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">55.85</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=16" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=16" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    14                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=18" class="text-decoration-none text-dark hover-primary">
+                                        Yogi Ginanjar Saputra <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-18</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">54.55</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=18" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=18" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    15                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=15" class="text-decoration-none text-dark hover-primary">
+                                        Engkos Saputra <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-15</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">51.70</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=15" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=15" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    16                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=11" class="text-decoration-none text-dark hover-primary">
+                                        Opiw <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-11</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">47.70</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=11" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=11" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    17                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=4" class="text-decoration-none text-dark hover-primary">
+                                        Adinda Dwi martasya <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-4</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">43.40</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=4" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=4" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    18                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=5" class="text-decoration-none text-dark hover-primary">
+                                        Siti Nurpadilah <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-5</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">43.40</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=5" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=5" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                                <tr>
+                            <td class="text-center">
+                                <div class="badge-rank mx-auto bg-light text-muted border">
+                                    19                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <a href="http://localhost/spk_osis/kandidat_detail.php?id=19" class="text-decoration-none text-dark hover-primary">
+                                        Dini Ahdania <i class="bi bi-arrow-up-right-square small text-muted"></i>
+                                    </a>
+                                </div>
+                                <small class="text-muted">ID: #026-19</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold fs-5 text-primary">38.40</span>
+                            </td>
+                            <td class="text-center">
+                                                                    <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">Dipertimbangkan</span>
+                                                            </td>
+                                                        <td class="text-center">
+                                <a href="http://localhost/spk_osis/kandidat_edit.php?id=19" class="btn btn-outline-primary btn-action btn-sm">Edit</a>
+                                <a href="http://localhost/spk_osis/kandidat_hapus.php?id=19" class="btn btn-outline-danger btn-action btn-sm" onclick="return confirm(&#39;Apakah Anda yakin ingin menghapus data kandidat ini?&#39;)">Hapus</a>
+                            </td>
+                                                    </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="row mt-4 align-items-center">
+            <div class="col-md-7">
+                <p class="text-muted small mb-0">
+                    <i class="bi bi-shield-check"></i> Data ini diolah secara otomatis. Keputusan akhir tetap berada pada kebijakan panitia OSIS.
+                </p>
+            </div>
+            <div class="col-md-5 text-md-end">
+                <span class="badge bg-white text-dark border fw-normal">Sistem Update: 01/02/2026 13:12</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-4 text-center text-muted border-top bg-white mt-5">
+        <small>© 2026 <strong>Weekly Business Stage</strong> - Project Pembelajaran Bisnis &amp; IT</small>
+    </footer>
+
+
+</body></html>
